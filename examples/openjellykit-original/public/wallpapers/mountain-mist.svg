@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="35%" stop-color="#6366f1"/>
+      <stop offset="68%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6d5cae"/>
+      <stop offset="100%" stop-color="#b4a7e6"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#433880"/>
+      <stop offset="100%" stop-color="#7c6fb8"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#252154"/>
+      <stop offset="100%" stop-color="#4c4385"/>
+    </linearGradient>
+    <linearGradient id="m4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11102a"/>
+      <stop offset="100%" stop-color="#231f49"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fef3c7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="960" cy="460" r="560" fill="url(#glow)"/>
+  <polygon points="0,680 280,460 540,610 820,410 1120,580 1440,390 1720,560 1920,470 1920,1080 0,1080" fill="url(#m1)"/>
+  <rect x="0" y="540" width="1920" height="180" fill="url(#mist)"/>
+  <polygon points="0,760 220,590 480,710 760,520 1060,690 1320,540 1620,690 1920,580 1920,1080 0,1080" fill="url(#m2)"/>
+  <rect x="0" y="650" width="1920" height="180" fill="url(#mist)"/>
+  <polygon points="0,850 310,680 620,820 940,640 1240,790 1560,660 1920,800 1920,1080 0,1080" fill="url(#m3)"/>
+  <polygon points="0,950 420,800 840,930 1260,790 1640,910 1920,830 1920,1080 0,1080" fill="url(#m4)"/>
+</svg>
