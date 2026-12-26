@@ -1,0 +1,448 @@
+/* ============================================================================
+ * Glass Studio — Liquid Glass UI Fingerprint Layer (Optional Extension)
+ * Author: ajaysinha990
+ * License: MIT
+ *
+ * Layer cleanly on top of ./glass.css:
+ *   @import 'tailwindcss';
+ *   @import './glass.css';
+ *   @import './liquid.css';
+ *
+ * Adds:
+ *   - iOS-inspired spring curves (--spring-bounce / snappy / soft / modal)
+ *   - Specular surface upgrades for .glass-chrome / .glass-panel / .glass-dock
+ *   - Interactive components: .liquid-card, .liquid-btn, .liquid-pill,
+ *     .liquid-thumb, .liquid-cta, .liquid-segment, .liquid-avatar, .liquid-input
+ *   - Fullscreen mobile-ready modal & lightbox transitions
+ *   - Live shimmer progress bar & pulsing status dot
+ *   - Virtualized large-gallery tile helper (.gallery-tile-virtual)
+ *   - Mobile/touch ergonomics & reduced-motion accessibility guards
+ * ============================================================================ */
+
+:root {
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-snappy: cubic-bezier(0.22, 1.42, 0.36, 1);
+  --spring-soft: cubic-bezier(0.2, 1.2, 0.36, 1);
+  --spring-modal: cubic-bezier(0.26, 1.28, 0.42, 1);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Specular Liquid Glass surface upgrades wired to Glass Studio CSS vars */
+.glass-chrome {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+    inset 0 -1px 0 0 color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 28%), transparent),
+    0 12px 36px -14px hsl(var(--shadow-color) / 0.45);
+}
+
+@layer components {
+  .glass-panel {
+    position: relative;
+    border-radius: var(--glass-radius);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+      inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 45%), transparent),
+      inset 0 -1px 0 0 hsl(0 0% 0% / 0.12),
+      var(--glass-shadow);
+  }
+}
+
+.glass-dock {
+  box-shadow:
+    inset 0 1.5px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+    inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 50%), transparent),
+    inset 0 -1px 0 0 hsl(0 0% 0% / 0.16),
+    0 32px 90px -20px hsl(var(--shadow-color) / 0.68);
+}
+
+/* Bouncy Frosted Card — live blur, opacity, saturation, sheen & radius */
+.liquid-card {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% + 8%), transparent) 0%,
+    color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% - 2%), transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
+  border: 1px solid
+    color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 68%), var(--glass-border-line) 22%);
+  border-radius: var(--glass-radius);
+  contain: layout style;
+  transition:
+    transform 380ms var(--spring-soft),
+    border-color 200ms ease,
+    box-shadow 300ms var(--spring-soft),
+    background-color 180ms ease;
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+    inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 48%), transparent),
+    0 10px 28px -12px hsl(var(--shadow-color) / 0.36);
+}
+.liquid-card:hover {
+  transform: translate3d(0, -5px, 0) scale(1.015);
+  border-color: color-mix(
+    in oklch,
+    var(--accent-line) 76%,
+    var(--glass-border-base) calc(var(--glass-edge) * 30%)
+  );
+  box-shadow:
+    inset 0 1.5px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 120% + 12%), transparent),
+    inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 65%), transparent),
+    0 24px 48px -16px hsl(var(--shadow-color) / 0.52),
+    0 0 0 1px color-mix(in oklch, var(--accent) 26%, transparent),
+    0 0 28px -10px color-mix(in oklch, var(--accent) 32%, transparent);
+}
+.liquid-card:active {
+  transform: translate3d(0, -1px, 0) scale(0.968);
+  transition-duration: 160ms;
+  transition-timing-function: var(--spring-snappy);
+}
+
+/* Tactile Buttons, Pills & Thumbnail Frames */
+.liquid-btn {
+  transition:
+    transform 300ms var(--spring-bounce),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 240ms var(--spring-soft),
+    color 160ms ease;
+}
+.liquid-btn:hover:not(:disabled) {
+  transform: translate3d(0, -1.5px, 0) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100% + 12%), transparent),
+    0 8px 20px -8px hsl(var(--shadow-color) / 0.35);
+}
+.liquid-btn:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.91);
+  transition-duration: 110ms;
+}
+
+.liquid-pill {
+  transition:
+    transform 280ms var(--spring-bounce),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 220ms var(--spring-soft);
+}
+.liquid-pill:hover {
+  transform: translate3d(0, -1px, 0) scale(1.055);
+}
+.liquid-pill:active {
+  transform: scale(0.9);
+  transition-duration: 100ms;
+}
+
+.liquid-thumb {
+  position: relative;
+  border-radius: max(8px, calc(var(--glass-radius) * 0.62));
+  border: 1px solid
+    color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 58%), var(--glass-border-line) 16%);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 90%), transparent),
+    0 6px 18px -10px hsl(0 0% 0% / 0.55);
+  transition:
+    transform 360ms var(--spring-bounce),
+    border-color 180ms ease,
+    box-shadow 260ms var(--spring-soft);
+}
+.liquid-thumb:hover {
+  transform: translate3d(0, -2px, 0) scale(1.03);
+  border-color: color-mix(in oklch, var(--accent-line) 72%, var(--glass-border-base) 28%);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100% + 14%), transparent),
+    0 12px 26px -10px hsl(0 0% 0% / 0.65);
+  z-index: 2;
+}
+.liquid-thumb:active {
+  transform: scale(0.94);
+  transition-duration: 120ms;
+}
+
+/* Primary Shimmer CTA */
+.liquid-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--accent) 95%, #fff 12%) 0%,
+    var(--accent) 55%,
+    color-mix(in oklch, var(--accent-strong) 92%, #000 6%) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 0 hsl(0 0% 100% / 0.4),
+    0 8px 22px -6px color-mix(in oklch, var(--accent) 58%, transparent);
+  transition:
+    transform 320ms var(--spring-bounce),
+    box-shadow 260ms var(--spring-soft),
+    filter 180ms ease;
+}
+.liquid-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, hsl(0 0% 100% / 0.32) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.liquid-cta:hover:not(:disabled) {
+  transform: translate3d(0, -1.5px, 0) scale(1.045);
+  box-shadow:
+    inset 0 1.5px 0 0 hsl(0 0% 100% / 0.5),
+    0 12px 28px -6px color-mix(in oklch, var(--accent) 70%, transparent);
+}
+.liquid-cta:hover:not(:disabled)::after {
+  transform: translate3d(120%, 0, 0);
+}
+.liquid-cta:active:not(:disabled) {
+  transform: scale(0.92);
+  transition-duration: 110ms;
+}
+
+/* Segmented Pill Switcher */
+.liquid-segment {
+  box-shadow:
+    inset 0 1px 2px hsl(0 0% 0% / 0.2),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.08);
+}
+.liquid-segment-active {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent-soft) 95%, hsl(0 0% 100% / 0.16)) 0%,
+    var(--accent-soft) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.3),
+    0 3px 10px -3px color-mix(in oklch, var(--accent) 45%, transparent);
+  transition: transform 320ms var(--spring-bounce), box-shadow 220ms ease;
+}
+
+/* Avatar Ring reactive to parent .liquid-card hover */
+.liquid-avatar {
+  border-radius: max(10px, calc(var(--glass-radius) * 0.68));
+  border-color: color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 72%), var(--glass-border-line) 24%);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+    0 6px 18px -6px hsl(var(--shadow-color) / 0.55);
+  transition:
+    transform 420ms var(--spring-bounce),
+    box-shadow 300ms var(--spring-soft),
+    border-color 220ms ease;
+}
+.liquid-card:hover .liquid-avatar {
+  transform: scale(1.06);
+  border-color: color-mix(in oklch, var(--accent-line) 85%, #fff 15%);
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--accent) 22%, transparent),
+    0 10px 24px -6px hsl(var(--shadow-color) / 0.6);
+}
+
+/* Upgraded tactile slider thumb */
+.glass-slider {
+  height: 7px;
+  transition: filter 160ms ease;
+}
+.glass-slider::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(180deg, #fff 0%, color-mix(in oklch, #fff 88%, var(--accent) 12%) 100%);
+  transition: transform 280ms var(--spring-bounce), box-shadow 200ms ease;
+}
+.glass-slider::-webkit-slider-thumb:hover,
+.glass-slider:active::-webkit-slider-thumb {
+  transform: scale(1.26);
+  box-shadow:
+    0 4px 14px hsl(var(--shadow-color) / 0.38),
+    0 0 0 6px color-mix(in oklch, var(--accent) 24%, transparent);
+}
+.glass-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(180deg, #fff 0%, color-mix(in oklch, #fff 88%, var(--accent) 12%) 100%);
+  transition: transform 280ms var(--spring-bounce), box-shadow 200ms ease;
+}
+
+/* Focus glow for glass inputs */
+.liquid-input {
+  transition:
+    border-color 200ms ease,
+    box-shadow 260ms var(--spring-soft),
+    transform 240ms var(--spring-soft),
+    background-color 200ms ease;
+}
+.liquid-input:focus {
+  border-color: var(--accent-line);
+  box-shadow:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.2),
+    0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent),
+    0 8px 22px -10px color-mix(in oklch, var(--accent) 35%, transparent);
+}
+
+/* Modal & Lightbox Sheets */
+.liquid-modal-backdrop {
+  background: color-mix(in oklch, var(--canvas) 45%, rgba(0, 0, 0, 0.38));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translateZ(0);
+}
+
+.liquid-modal-sheet {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklch, var(--glass-tint-chrome) calc(var(--glass-opacity) * 100% + 22%), transparent) 0%,
+    color-mix(in oklch, var(--glass-tint-chrome) calc(var(--glass-opacity) * 100% + 10%), transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur-px) + 4px)) saturate(calc(var(--glass-sat) + 0.15));
+  backdrop-filter: blur(calc(var(--glass-blur-px) + 4px)) saturate(calc(var(--glass-sat) + 0.15));
+  border: 1px solid
+    color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 80%), var(--glass-border-line) 22%);
+  border-radius: var(--glass-radius);
+  box-shadow:
+    inset 0 1.5px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+    inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 50%), transparent),
+    0 28px 80px -20px hsl(var(--shadow-color) / 0.72);
+  transform: translateZ(0);
+  contain: layout style paint;
+}
+
+/* Elastic Spring Animations */
+@keyframes liquidFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes liquidFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes liquidModalPop {
+  0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.92); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes liquidModalOut {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.94); }
+}
+@keyframes liquidZoomIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes liquidZoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.94); }
+}
+@keyframes liquidCardCascade {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes liquidShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes liquidPing {
+  0% { transform: scale(0.9); opacity: 0.75; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+.liquid-fade-in { animation: liquidFadeIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.liquid-fade-out { animation: liquidFadeOut 190ms cubic-bezier(0.4, 0, 1, 1) both; }
+.liquid-modal-in { animation: liquidModalPop 360ms var(--spring-modal) both; }
+.liquid-modal-out { animation: liquidModalOut 190ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+.liquid-zoom-in { animation: liquidZoomIn 280ms var(--spring-bounce) both; }
+.liquid-zoom-out { animation: liquidZoomOut 160ms cubic-bezier(0.4, 0, 1, 1) both; }
+
+.stagger-grid > * { animation: liquidCardCascade 520ms var(--spring-soft) both; }
+.stagger-grid > *:nth-child(2) { animation-delay: 35ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 70ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 105ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 140ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 175ms; }
+.stagger-grid > *:nth-child(n+7) { animation-delay: 200ms; }
+
+/* Live shimmer progress bar & pulsing status dot */
+.liquid-progress-bar {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklch, var(--accent) 18%, transparent);
+}
+.liquid-progress-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--accent) 85%, #fff 15%),
+    transparent
+  );
+  animation: liquidShimmer 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.liquid-pulse-dot {
+  position: relative;
+}
+.liquid-pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: liquidPing 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Smooth rendering for very large galleries (10,000+ tiles) */
+.gallery-tile-virtual {
+  content-visibility: auto;
+  contain-intrinsic-size: 240px 320px;
+}
+
+/* Disable sticky hover lift on touch devices */
+@media (hover: none) {
+  .liquid-card:hover {
+    transform: none;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-card,
+  .liquid-btn,
+  .liquid-pill,
+  .liquid-thumb,
+  .liquid-cta,
+  .liquid-fade-in,
+  .liquid-fade-out,
+  .liquid-modal-in,
+  .liquid-modal-out,
+  .liquid-zoom-in,
+  .liquid-zoom-out,
+  .liquid-progress-bar::after,
+  .liquid-pulse-dot::before,
+  .stagger-grid > * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-motion='reduce'] .liquid-card,
+[data-motion='reduce'] .liquid-btn,
+[data-motion='reduce'] .liquid-pill,
+[data-motion='reduce'] .liquid-thumb,
+[data-motion='reduce'] .liquid-cta,
+[data-motion='reduce'] .liquid-fade-in,
+[data-motion='reduce'] .liquid-fade-out,
+[data-motion='reduce'] .liquid-modal-in,
+[data-motion='reduce'] .liquid-modal-out,
+[data-motion='reduce'] .liquid-zoom-in,
+[data-motion='reduce'] .liquid-zoom-out,
+[data-motion='reduce'] .liquid-progress-bar::after,
+[data-motion='reduce'] .liquid-pulse-dot::before,
+[data-motion='reduce'] .stagger-grid > * {
+  animation: none !important;
+  transition: none !important;
+}

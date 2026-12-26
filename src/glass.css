@@ -245,21 +245,25 @@
     var(--glass-shadow);
 }
 
-.glass-panel {
-  background: linear-gradient(
-    155deg,
-    color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% + 10%), transparent) 0%,
-    color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% - 4%), transparent) 100%
-  );
-  -webkit-backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
-  backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
-  border: 1px solid
-    color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 62%), var(--glass-border-line) 24%);
-  border-radius: var(--glass-radius);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
-    inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 45%), transparent),
-    var(--glass-shadow);
+/* Fix Tailwind v4 utility override: keep position/radius in components layer
+ * so utilities like max-lg:fixed and lg:sticky override cleanly. */
+@layer components {
+  .glass-panel {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% + 10%), transparent) 0%,
+      color-mix(in oklch, var(--glass-tint) calc(var(--glass-opacity) * 100% - 4%), transparent) 100%
+    );
+    -webkit-backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
+    backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-sat));
+    border: 1px solid
+      color-mix(in oklch, var(--glass-border-base) calc(var(--glass-edge) * 62%), var(--glass-border-line) 24%);
+    border-radius: var(--glass-radius);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 100%), transparent),
+      inset 1px 0 0 0 color-mix(in srgb, var(--glass-highlight-color) calc(var(--glass-edge) * 45%), transparent),
+      var(--glass-shadow);
+  }
 }
 
 .glass-dock {
@@ -435,4 +439,55 @@
   }
 }
 
-.scrollbar-slim { scrollbar-width: thin; }
+/* Mobile & touch ergonomics */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) {
+  .glass-tile:hover {
+    transform: none;
+  }
+}
+@media (max-width: 639px) {
+  input[type='search'],
+  input[type='text'],
+  input[type='url'],
+  input[type='number'],
+  input[type='password'],
+  select {
+    font-size: 16px;
+  }
+}
+
+.scrollbar-slim {
+  scrollbar-width: thin;
+}
+.scrollbar-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--ink-faint) 32%, transparent);
+}
+.scrollbar-slim::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--accent) 55%, transparent);
+}

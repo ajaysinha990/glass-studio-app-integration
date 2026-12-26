@@ -3,6 +3,7 @@ export { GlassBootScript, glassBootScript } from './GlassBootScript';
 export { GlassControls, GlassPreviewCard } from './GlassControls';
 export { GlassStudio } from './GlassStudio';
 export { GlassTrigger } from './GlassTrigger';
+export { InfiniteScrollSentinel, type InfiniteScrollSentinelProps } from './InfiniteScrollSentinel';
 export {
   ACCENT_HUES,
   ACCENT_OPTIONS,

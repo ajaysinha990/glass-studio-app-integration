@@ -1,6 +1,6 @@
 {
   "name": "glass-studio-app-integration",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Drop-in frosted glass (Liquid Glassmorphism) studio with live sliders, presets, 6 built-in SVG wallpapers, private IndexedDB custom image upload, and theme/accent sync for React & Next.js apps.",
   "author": "ajaysinha990",
   "license": "MIT",
@@ -8,7 +8,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./glass.css": "./src/glass.css"
+    "./glass.css": "./src/glass.css",
+    "./liquid.css": "./src/liquid.css"
   },
   "peerDependencies": {
     "lucide-react": ">=0.400.0",
